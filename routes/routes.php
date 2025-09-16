@@ -22,6 +22,11 @@ Router::addGroup('/api/module-c', function () {
     // 订单搜索 - 必须在 /orders/{id} 之前定义
     Router::get('/orders/search', 'App\\Modules\\ModuleC\\Controllers\\SimpleOrderController@search');
     
+    // 数据集成相关路由 - 静态路由必须在变量路由之前
+    Router::post('/orders/create-with-validation', 'App\\Modules\\ModuleC\\Controllers\\OrderWithDataController@createOrder');
+    Router::get('/orders/search-advanced', 'App\\Modules\\ModuleC\\Controllers\\OrderWithDataController@searchOrders');
+    Router::get('/orders/stats', 'App\\Modules\\ModuleC\\Controllers\\OrderWithDataController@getOrderStats');
+    
     // 订单详情 - 变量路由放在静态路由之后
     Router::get('/orders/{id}', 'App\\Modules\\ModuleC\\Controllers\\SimpleOrderController@show');
     
@@ -39,4 +44,7 @@ Router::addGroup('/api/module-c', function () {
     
     // 订单状态日志
     Router::get('/orders/{id}/status-logs', 'App\\Modules\\ModuleC\\Controllers\\OrderController@getStatusLogs');
+    
+    // 订单详情（数据集成）
+    Router::get('/orders/{id}/details', 'App\\Modules\\ModuleC\\Controllers\\OrderWithDataController@getOrderWithDetails');
 });
